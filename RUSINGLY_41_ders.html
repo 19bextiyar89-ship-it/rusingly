@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<meta name="description" content="RUSINGLY — rus və ingilis dili dərsləri.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>RUSINGLY — Русский • English</title>
+<style>
+:root{--panel:#17233d;--panel2:#223252;--gold:#ffc857;--white:#f7f8fc;--muted:#b9c4d9;--line:#304263}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(155deg,#101b35,#090f1e);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
+main{max-width:780px;margin:auto;padding:18px 15px 40px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 20px}
+.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#ffcf68,#e69b27);display:grid;place-items:center;color:#18213a;font-size:20px;font-weight:900}
+h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.hero{background:linear-gradient(130deg,#273b67,#182744);padding:19px;border-radius:21px;margin-bottom:15px}
+.tag{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:1px}
+.hero h2{font-size:25px;margin:8px 0}.hero p{color:#d6def0;line-height:1.5;margin:0}
+.card{background:var(--panel);border:1px solid #2b3a59;border-radius:18px;padding:16px;margin:13px 0}
+.label{font-size:11px;letter-spacing:1px;font-weight:bold;color:var(--muted);margin:4px 0 10px}
+.lessonlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lesson{background:#17243d;border:1px solid #344968;border-radius:16px;padding:14px;color:#f4f7ff;text-align:left;min-width:0;overflow:hidden;overflow-wrap:anywhere}
+.lesson small{display:block;color:#69baff;margin-top:7px;font-weight:normal;line-height:1.5;overflow-wrap:anywhere;word-break:normal}
+.lesson .lesson-az{display:flex;align-items:flex-start;gap:7px;min-width:0;max-width:100%;color:#69baff;margin-top:7px;font-size:inherit;line-height:1.5}
+.lesson .lesson-az .lesson-flag{flex:0 0 auto}
+.lesson .lesson-az .lesson-text{flex:1 1 0;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.lesson{display:block;width:100%;cursor:default}
+.lesson .lesson-ru,.lesson .lesson-en{display:flex;align-items:flex-start;gap:7px;justify-content:flex-start;margin-top:25px;min-width:0;max-width:100%}
+.lesson .lesson-ru{color:#ff7777}
+.lesson .lesson-en{color:#e5edff}
+.lesson .lesson-flag{flex:0 0 auto}
+.lesson .lesson-text{flex:1 1 0;min-width:0;max-width:100%;line-height:1.5;overflow-wrap:anywhere;word-break:normal;white-space:normal}
+.lesson .play-one{flex:0 0 auto;padding:2px 3px;margin:0;border-radius:7px;background:transparent;color:inherit;font-size:19px;line-height:1}
+
+.lesson.active{border-color:var(--gold)}
+.speaking-text{display:inline; background:var(--gold)!important;color:#17213a!important;border-radius:8px;padding:3px 7px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 0 0 2px rgba(255,200,87,.18);transition:background .15s ease}
+.translation{font-size:17px;line-height:1.5;color:#e0e7f5;background:#202d49;padding:12px;border-radius:12px;margin-bottom:14px}
+.sentence{background:#202d49;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}
+.sentence .lang{font-size:11px;letter-spacing:1px;color:var(--gold);font-weight:bold;margin-bottom:7px}
+.sentence .text{font-size:20px;font-weight:bold;line-height:1.4;margin-bottom:10px}
+button{border:0;border-radius:12px;padding:11px 13px;font-weight:bold;font-size:13px;cursor:pointer}
+.primary{background:var(--gold);color:#17213a}.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+.wordrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 16px}
+.word{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 9px;text-align:center;color:white;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.word strong{font-size:20px;overflow-wrap:anywhere}
+.word .meaning{color:#e0e7f5;font-size:14px;font-weight:600}
+.word .pron{color:var(--gold);font-size:12px}
+.word button{width:100%;background:var(--gold);color:#17213a}
+.status{font-size:12px;color:var(--gold);min-height:18px;margin-top:12px}
+.speed-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.speed{background:var(--panel2);color:white;border:1px solid var(--line);padding:12px 6px}
+.speed.active{background:var(--gold);color:#17213a;border-color:var(--gold)}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:10px}
+.extra-menu-button{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--gold);color:#17213a;padding:16px;border-radius:15px;margin:16px 0 10px;font-size:15px;letter-spacing:.4px}
+.extra-menu{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:16px}
+.menu-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.menu-tab{background:var(--panel2);color:white;border:1px solid var(--line);padding:11px 7px;line-height:1.3}
+.menu-tab.active{background:var(--gold);color:#17213a;border-color:var(--gold)}
+.menu-panel[hidden],.extra-menu[hidden]{display:none}
+.vocab-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.vocab-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.vocab-item strong{display:block;font-size:17px;overflow-wrap:anywhere}
+.vocab-item .meaning{font-size:13px;color:#e0e7f5;margin-top:5px}
+.vocab-item .pron{font-size:11px;color:var(--gold);margin-top:4px}
+.vocab-item button{width:100%;margin-top:8px;background:var(--gold);color:#17213a;padding:8px}
+
+.alphabet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.letter{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 4px;color:white;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.letter strong{font-size:22px}
+.letter small{font-size:11px;color:var(--gold)}
+.letter:active{background:#34496f}
+@media(min-width:600px){.alphabet{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
+@media(min-width:600px){.wordrow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo" aria-label="RUSINGLY bayraqları">
+<svg viewBox="0 0 100 100" role="img" aria-label="Rusiya və Böyük Britaniya bayraqları" style="width:100%;height:100%;border-radius:15px;overflow:hidden">
+<defs><clipPath id="roundFlag"><rect width="100" height="100" rx="15"/></clipPath></defs>
+<g clip-path="url(#roundFlag)">
+<rect width="50" height="100" fill="#fff"/><rect y="33.33" width="50" height="33.34" fill="#1746a2"/><rect y="66.67" width="50" height="33.33" fill="#d52b1e"/>
+<rect x="50" width="50" height="100" fill="#12316b"/>
+<path d="M50 0L100 100M100 0L50 100" stroke="#fff" stroke-width="19"/>
+<path d="M50 0L100 100M100 0L50 100" stroke="#cf142b" stroke-width="8"/>
+<path d="M75 0V100M50 50H100" stroke="#fff" stroke-width="27"/>
+<path d="M75 0V100M50 50H100" stroke="#cf142b" stroke-width="13"/>
+</g></svg></div><div><h1>RUSINGLY</h1><div class="sub">Русский 🇷🇺 • English 🇬🇧</div></div></header>
+<div id="appUpdateNotice" style="display:none;background:#223252;border:1px solid #52688e;border-radius:12px;padding:11px 13px;margin:0 0 14px;color:#f7f8fc;font-size:13px"></div>
+<section class="hero">
+<div class="tag">SIFIRDAN BAŞLA · DƏRS 01</div>
+<h2>Üç dildə öyrən</h2>
+<p>Azərbaycan dilində məna yazılı göstərilir. Rus və ingilis cümlələrini bütöv dinlə, sonra hər sözü ayrıca dinlə və tələffüzünü öyrən.</p>
+</section>
+<button type="button" class="extra-menu-button" id="extraMenuToggle" aria-expanded="false">
+ <span>☰ ƏLAVƏ MENYU</span><span id="menuArrow">＋</span>
+</button>
+<div class="extra-menu" id="extraMenu" hidden>
+ <div class="menu-tabs">
+  <button type="button" class="menu-tab active" data-panel="ruLetters">🇷🇺 Rus əlifbası</button>
+  <button type="button" class="menu-tab" data-panel="enLetters">🇬🇧 İngilis əlifbası</button>
+  <button type="button" class="menu-tab" data-panel="ruVocab">Rus sözləri</button>
+  <button type="button" class="menu-tab" data-panel="enVocab">İngilis sözləri</button>
+ </div>
+ <section class="menu-panel" id="ruLetters">
+  <div class="label">🇷🇺 RUS ƏLİFBASI — 33 HƏRF</div>
+  <p class="note">Hərfə toxun: rusca hərfin adını dinlə və Azərbaycan dilində yaxın oxunuşunu gör.</p>
+  <div class="alphabet" id="ruAlphabet"></div>
+ </section>
+ <section class="menu-panel" id="enLetters" hidden>
+  <div class="label">🇬🇧 İNGİLİS ƏLİFBASI — 26 HƏRF</div>
+  <p class="note">Hərfə toxun: ingiliscə hərfin adını dinlə və oxunuşunu gör.</p>
+  <div class="alphabet" id="enAlphabet"></div>
+ </section>
+ <section class="menu-panel" id="ruVocab" hidden>
+  <div class="label">🇷🇺 RUS SÖZLƏRİ — DƏRSLƏRDƏN</div>
+  <div class="vocab-list" id="ruVocabList"></div>
+ </section>
+ <section class="menu-panel" id="enVocab" hidden>
+  <div class="label">🇬🇧 İNGİLİS SÖZLƏRİ — DƏRSLƏRDƏN</div>
+  <div class="vocab-list" id="enVocabList"></div>
+ </section>
+</div>
+
+<div class="card">
+<div class="label">DANIŞIQ SÜRƏTİ</div>
+<div class="speed-controls" role="group" aria-label="Danışıq sürəti">
+ <button type="button" class="speed active" data-rate="0.5">0.5×</button>
+ <button type="button" class="speed" data-rate="1">1×</button>
+ <button type="button" class="speed" data-rate="2">2×</button>
+ <button type="button" class="speed" data-rate="3">3×</button>
+</div>
+<div class="note">0.5× yavaş, 1× normal, 2× sürətli, 3× çox sürətli.</div>
+</div>
+<div class="status" id="status" aria-live="polite" hidden></div>
+
+<button type="button" class="extra-menu-button" id="lessonsMenuToggle" aria-expanded="false">
+ <span>📚 DƏRSLƏR MENYUSU</span><span id="lessonsMenuArrow">＋</span>
+</button>
+<div class="extra-menu" id="lessonsMenu" hidden>
+ <div class="label">DƏRSLƏR — İSTƏDİYİN DƏRSİ SEÇ</div>
+ <div class="lessonlist" id="lessons"></div>
+</div>
+
+<div class="card">
+<div class="label">TƏLƏFFÜZ HAQQINDA</div>
+<div class="note" id="rule"></div>
+<div class="note">Səs telefonun brauzerindəki rus və ingilis nitq səslərindən istifadə edir. Mövcud olduqda qadın səsi seçilir. Azərbaycan dili yalnız yazılı tərcümədir — Azərbaycan dilində səs yoxdur.</div>
+<button class="secondary" id="stop" style="margin-top:12px">■ Səsi dayandır</button>
+</div>
+</main>
+<script>
+const lessons=[
+{
+ az:"Salam! Sənin adın nədir?",
+ ru:"Привет! Как тебя зовут?",
+ en:"Hello! What is your name?",
+ rule:"Rus və ingilis dillərində sözlərin vurğusuna diqqət et. Azərbaycan dilindəki məna hər sözün altında yazılıb.",
+ ruWords:[["Привет!","pri-VYET","Salam!"],["Как","kak","Necə"],["тебя","ti-BYA","səni"],["зовут?","za-VUT","çağırırlar?"]],
+ enWords:[["Hello!","he-LOU","Salam!"],["What","uot","Nə"],["is","iz","-dır"],["your","yor","sənin"],["name?","neym","adın?"]]
+},
+{
+ az:"Mənim adım Annadır.",
+ ru:"Меня зовут Анна.",
+ en:"My name is Anna.",
+ rule:"Rusca «Меня» sözündə vurğu son hecaya düşür. İngiliscə «name» sözündə sondakı e ayrıca oxunmur.",
+ ruWords:[["Меня","mi-NYA","Mənim"],["зовут","za-VUT","adlandırırlar"],["Анна.","AN-na","Anna."]],
+ enWords:[["My","may","Mənim"],["name","neym","ad"],["is","iz","-dır"],["Anna.","E-na","Anna."]]
+},
+{
+ az:"Necəsən?",
+ ru:"Как дела?",
+ en:"How are you?",
+ rule:"İngiliscə «How» sözündə ow birləşməsi bir sait səsi kimi səslənir. Rusca «дела» sözündə vurğu son hecadadır.",
+ ruWords:[["Как","kak","Necə"],["дела?","di-LA","işlər?"]],
+ enWords:[["How","hau","Necə"],["are","ar","-san"],["you?","yu","sən?"]]
+},
+{
+ az:"Yaxşıyam, təşəkkür edirəm.",
+ ru:"Хорошо, спасибо.",
+ en:"I am fine, thank you.",
+ rule:"Rusca «Хорошо» sözündə vurğu son hecaya düşür. İngiliscə «thank» sözündə th səsi dilin ucunu yüngülcə dişlərin arasına gətirməklə deyilir.",
+ ruWords:[["Хорошо,","xa-ra-SHO","Yaxşı,"],["спасибо.","spa-SI-ba","təşəkkür edirəm."]],
+ enWords:[["I","ay","Mən"],["am","əm","-yam"],["fine,","fayn","yaxşı,"],["thank","thenk","təşəkkür"],["you.","yu","edirəm."]]
+},
+{
+ az:"Tanış olmağıma şadam.",
+ ru:"Очень приятно.",
+ en:"Nice to meet you.",
+ rule:"İngiliscə «nice» sözündə i hərfi «ay» kimi səslənir. «Meet» sözündə uzun «ii» səsi var.",
+ ruWords:[["Очень","O-çin","Çox"],["приятно.","pri-YAT-na","xoşdur."]],
+ enWords:[["Nice","nays","Xoş"],["to","tu","oldu"],["meet","miit","tanış olmaq"],["you.","yu","səninlə."]]
+},
+{
+ az:"Sağ ol! / Görüşənədək!",
+ ru:"До свидания!",
+ en:"Goodbye! See you later!",
+ rule:"Rusca «свидания» sözündə «да» hecası vurğuludur. İngiliscə «goodbye» sözündə vurğu ikinci hissədədir.",
+ ruWords:[["До","do","...dək"],["свидания!","svi-DA-ni-ya","görüşənədək!"]],
+ enWords:[["Goodbye!","gud-BAY","Sağ ol!"],["See","sii","Görüş"],["you","yu","səninlə"],["later!","ley-tər","sonra!"]]
+},
+{
+ az:"Harada yaşayırsan?",
+ ru:"Где ты живёшь?",
+ en:"Where do you live?",
+ rule:"«Где» rus dilində «harada» deməkdir. İngiliscə «where» sual sözüdür.",
+ ruWords:[["Где","gde","Harada"],["ты","tı","sən"],["живёшь?","ji-VYOSH","yaşayırsan?"]],
+ enWords:[["Where","ver","Harada"],["do","du","köməkçi söz"],["you","yu","sən"],["live?","liv","yaşayırsan?"]]
+},
+{
+ az:"Mən Azərbaycanda yaşayıram.",
+ ru:"Я живу в Азербайджане.",
+ en:"I live in Azerbaijan.",
+ rule:"Rus dilində «я» mən, «живу» yaşayıram deməkdir. İngiliscə «live» sözündə i qısa səslənir.",
+ ruWords:[["Я","ya","Mən"],["живу","ji-VU","yaşayıram"],["в","v","-da"],["Азербайджане.","a-zer-bay-JA-ne","Azərbaycanda."]],
+ enWords:[["I","ay","Mən"],["live","liv","yaşayıram"],["in","in","-da"],["Azerbaijan.","a-zer-bay-JAN","Azərbaycan."]]
+},
+{
+ az:"Neçə yaşın var?",
+ ru:"Сколько тебе лет?",
+ en:"How old are you?",
+ rule:"Rusca bu sual sözbəsöz «Sənə neçə il?» quruluşundadır. İngiliscə «How old» yaş soruşmaq üçün işlənir.",
+ ruWords:[["Сколько","SKOL-ka","Neçə"],["тебе","ti-BYE","sənə"],["лет?","lyet","il?"]],
+ enWords:[["How","hau","Neçə"],["old","ould","yaş"],["are","ar","-san"],["you?","yu","sən?"]]
+},
+{
+ az:"Mənim 25 yaşım var.",
+ ru:"Мне двадцать пять лет.",
+ en:"I am twenty-five years old.",
+ rule:"Rus dilində yaş «Мне ... лет» quruluşu ilə deyilir. İngiliscə 21–99 arası ədədlər çox vaxt defislə yazılır.",
+ ruWords:[["Мне","mnye","Mənim"],["двадцать","DVAT-sət","iyirmi"],["пять","pyat","beş"],["лет.","lyet","yaş."]],
+ enWords:[["I","ay","Mən"],["am","əm","-am"],["twenty-five","twen-ti-fayv","iyirmi beş"],["years","yirz","il"],["old.","ould","yaşında."]]
+},
+{
+ az:"Zəhmət olmasa, kömək et.",
+ ru:"Пожалуйста, помоги.",
+ en:"Please help me.",
+ rule:"«Пожалуйста» həm zəhmət olmasa, həm də buyur mənasında işlənə bilər. «Please» nəzakətli xahişdir.",
+ ruWords:[["Пожалуйста,","pa-JA-lus-ta","Zəhmət olmasa,"],["помоги.","pa-ma-GI","kömək et."]],
+ enWords:[["Please","pliiz","Zəhmət olmasa"],["help","help","kömək et"],["me.","mi","mənə."]]
+},
+{
+ az:"Mən başa düşmürəm.",
+ ru:"Я не понимаю.",
+ en:"I do not understand.",
+ rule:"Rusca «не» inkar bildirir. İngiliscə «do not» inkar quruluşudur; danışıqda «don't» da deyilir.",
+ ruWords:[["Я","ya","Mən"],["не","nye","-mıram"],["понимаю.","pa-ni-MA-yu","başa düşürəm."]],
+ enWords:[["I","ay","Mən"],["do","du","köməkçi söz"],["not","not","deyil"],["understand.","an-dər-STƏND","başa düşürəm."]]
+},
+{
+ az:"Bir daha təkrar edə bilərsən?",
+ ru:"Можешь повторить ещё раз?",
+ en:"Can you repeat that, please?",
+ rule:"Rusca «ещё раз» bir daha deməkdir. İngiliscə «Can you...?» nəzakətli xahiş yaratmağa kömək edir.",
+ ruWords:[["Можешь","MO-jış","Bacararsan"],["повторить","pafta-RIT","təkrar etməyi"],["ещё","i-SHYO","bir də"],["раз?","ras","dəfə?"]],
+ enWords:[["Can","kən","Bilər"],["you","yu","sən"],["repeat","ri-PIIT","təkrar etmək"],["that,","dæt","bunu,"],["please?","pliiz","zəhmət olmasa?"]]
+},
+{
+ az:"Bu nə qədərdir?",
+ ru:"Сколько это стоит?",
+ en:"How much is this?",
+ rule:"Rusca «стоит» qiyməti nə qədərdir mənasında işlənir. İngiliscə «How much» qiymət soruşur.",
+ ruWords:[["Сколько","SKOL-ka","Nə qədər"],["это","E-ta","bu"],["стоит?","STO-it","qiymətidir?"]],
+ enWords:[["How","hau","Nə qədər"],["much","maç","çox"],["is","iz","-dır"],["this?","dis","bu?"]]
+},
+{
+ az:"Su istəyirəm.",
+ ru:"Я хочу воды.",
+ en:"I would like some water.",
+ rule:"Rusca «хочу» istəyirəm deməkdir. İngiliscə «would like» nəzakətli istək bildirir.",
+ ruWords:[["Я","ya","Mən"],["хочу","ha-ÇU","istəyirəm"],["воды.","va-DI","su."]],
+ enWords:[["I","ay","Mən"],["would","vud","istərdim"],["like","layk","istəmək"],["some","sam","bir az"],["water.","VO-tər","su."]]
+},
+{
+ az:"Harada avtobus dayanacağı var?",
+ ru:"Где автобусная остановка?",
+ en:"Where is the bus stop?",
+ rule:"Rusca «остановка» dayanacaqdır. İngiliscə «bus stop» avtobus dayanacağı deməkdir.",
+ ruWords:[["Где","gde","Harada"],["автобусная","af-ta-BUS-na-ya","avtobus"],["остановка?","a-sta-NOF-ka","dayanacağı?"]],
+ enWords:[["Where","ver","Harada"],["is","iz","-dır"],["the","də","artikl"],["bus","bas","avtobus"],["stop?","stop","dayanacağı?"]]
+},
+{
+ az:"Mən işə gedirəm.",
+ ru:"Я иду на работу.",
+ en:"I am going to work.",
+ rule:"Rusca «иду» hazırda piyada gedirəm mənasını verə bilər. İngiliscə «am going» indiki davam edən zamanı göstərir.",
+ ruWords:[["Я","ya","Mən"],["иду","i-DU","gedirəm"],["на","na","-ə"],["работу.","ra-BO-tu","işə."]],
+ enWords:[["I","ay","Mən"],["am","əm","-am"],["going","GO-ing","gedir"],["to","tu","-ə"],["work.","vörk","işə."]]
+},
+{
+ az:"Bu gün hava yaxşıdır.",
+ ru:"Сегодня хорошая погода.",
+ en:"The weather is nice today.",
+ rule:"Rusca «сегодня» bu gün deməkdir. İngiliscə «weather» hava mənasındadır.",
+ ruWords:[["Сегодня","si-VOD-nya","Bu gün"],["хорошая","ha-RO-sha-ya","yaxşı"],["погода.","pa-GO-da","hava."]],
+ enWords:[["The","də","artikl"],["weather","VE-dər","hava"],["is","iz","-dır"],["nice","nays","gözəl"],["today.","tə-DEY","bu gün."]]
+},
+{
+ az:"Mən musiqi sevirəm.",
+ ru:"Я люблю музыку.",
+ en:"I love music.",
+ rule:"Rusca «люблю» sevirəm deməkdir. İngiliscə «love» sevgi və xoşlama bildirir.",
+ ruWords:[["Я","ya","Mən"],["люблю","lyub-LYU","sevirəm"],["музыку.","MU-zi-ku","musiqini."]],
+ enWords:[["I","ay","Mən"],["love","lav","sevirəm"],["music.","MYU-zik","musiqini."]]
+},
+{
+ az:"Sabah görüşərik.",
+ ru:"Увидимся завтра.",
+ en:"See you tomorrow.",
+ rule:"Rusca «завтра» sabah deməkdir. İngiliscə «tomorrow» sabah mənasındadır.",
+ ruWords:[["Увидимся","u-VI-dim-sya","Görüşərik"],["завтра.","ZAF-tra","sabah."]],
+ enWords:[["See","sii","Görüşərik"],["you","yu","səninlə"],["tomorrow.","tə-MO-rou","sabah."]]
+},
+{
+ az:"Mən rus və ingilis dili öyrənirəm.",
+ ru:"Я изучаю русский и английский языки.",
+ en:"I am learning Russian and English.",
+ rule:"Rusca «изучаю» öyrənirəm deməkdir. İngiliscə «learning» öyrənmə prosesini bildirir.",
+ ruWords:[["Я","ya","Mən"],["изучаю","i-çu-ÇA-yu","öyrənirəm"],["русский","RUS-kiy","rus"],["и","i","və"],["английский","an-GLIY-skiy","ingilis"],["языки.","ya-zı-KI","dillərini."]],
+ enWords:[["I","ay","Mən"],["am","əm","-am"],["learning","LƏR-ning","öyrənirəm"],["Russian","RA-shən","rus"],["and","ənd","və"],["English.","ING-glish","ingilis dilini."]]
+},
+{"az":"Mən evdəyəm.","ru":"Я дома.","en":"I am at home.","rule":"Rusca «дома» evdə deməkdir. İngiliscə «at home» evdə mənasında işlənir.","ruWords":[["Я","ya","Mən"],["дома.","DO-ma","evdəyəm."]],"enWords":[["I","ay","Mən"],["am","əm","-am"],["at","ət","-da"],["home.","houm","evdə."]]},
+{"az":"Sən haralısan?","ru":"Откуда ты?","en":"Where are you from?","rule":"«Откуда» haradan deməkdir. «Where are you from?» haralı olduğunu soruşur.","ruWords":[["Откуда","at-KU-da","Haradan"],["ты?","tı","sən?"]],"enWords":[["Where","ver","Haradan"],["are","ar","-san"],["you","yu","sən"],["from?","fram","haralı?"]]},
+{"az":"Mən Bakıda yaşayıram.","ru":"Я живу в Баку.","en":"I live in Baku.","rule":"Şəhər adları ilə ingiliscədə çox vaxt «in» işlənir.","ruWords":[["Я","ya","Mən"],["живу","ji-VU","yaşayıram"],["в","v","-da"],["Баку.","ba-KU","Bakıda."]],"enWords":[["I","ay","Mən"],["live","liv","yaşayıram"],["in","in","-da"],["Baku.","ba-KU","Bakıda."]]},
+{"az":"Bu nədir?","ru":"Что это?","en":"What is this?","rule":"«Что это?» və «What is this?» əşyanın nə olduğunu soruşur.","ruWords":[["Что","şto","Nə"],["это?","E-ta","budur?"]],"enWords":[["What","uot","Nə"],["is","iz","-dır"],["this?","zis","bu?"]]},
+{"az":"Bu mənim kitabımdır.","ru":"Это моя книга.","en":"This is my book.","rule":"Rusca «книга» kitab, ingiliscə «book» kitab deməkdir.","ruWords":[["Это","E-ta","Bu"],["моя","ma-YA","mənim"],["книга.","KNI-ga","kitabımdır."]],"enWords":[["This","zis","Bu"],["is","iz","-dır"],["my","may","mənim"],["book.","buk","kitabım."]]},
+{"az":"Mən su istəyirəm.","ru":"Я хочу воды.","en":"I want water.","rule":"«Хочу» istəyirəm, «want» istəmək mənasındadır.","ruWords":[["Я","ya","Mən"],["хочу","ha-ÇU","istəyirəm"],["воды.","va-DI","su."]],"enWords":[["I","ay","Mən"],["want","uont","istəyirəm"],["water.","UO-tər","su."]]},
+{"az":"Zəhmət olmasa, su verin.","ru":"Воду, пожалуйста.","en":"Water, please.","rule":"«Please» xahişi nəzakətli edir.","ruWords":[["Воду","VO-du","Suyu"],["пожалуйста.","pa-JA-lus-ta","zəhmət olmasa."]],"enWords":[["Water","UO-tər","Su"],["please.","pliiz","zəhmət olmasa."]]},
+{"az":"Mən acmışam.","ru":"Я голоден.","en":"I am hungry.","rule":"«Hungry» ac deməkdir. Rusca bu nümunə kişi danışan üçün verilib.","ruWords":[["Я","ya","Mən"],["голоден.","GO-la-din","acmışam."]],"enWords":[["I","ay","Mən"],["am","əm","-am"],["hungry.","HAN-gri","ac."]]},
+{"az":"Mən susamışam.","ru":"Я хочу пить.","en":"I am thirsty.","rule":"Rusca ifadə sözbəsöz «içmək istəyirəm» deməkdir.","ruWords":[["Я","ya","Mən"],["хочу","ha-ÇU","istəyirəm"],["пить.","pit","içməyə."]],"enWords":[["I","ay","Mən"],["am","əm","-am"],["thirsty.","THƏR-sti","susamışam."]]},
+{"az":"Saat neçədir?","ru":"Который час?","en":"What time is it?","rule":"Bu ifadələr saatı soruşmaq üçün işlənir.","ruWords":[["Который","ka-TO-riy","Neçənci"],["час?","ças","saat?"]],"enWords":[["What","uot","Neçə"],["time","taym","vaxt"],["is","iz","-dır"],["it?","it","o?"]]},
+{"az":"İndi saat üçdür.","ru":"Сейчас три часа.","en":"It is three o’clock.","rule":"İngiliscədə tam saatı bildirmək üçün «o’clock» deyilir.","ruWords":[["Сейчас","si-ÇAS","İndi"],["три","tri","üç"],["часа.","ça-SA","saatdır."]],"enWords":[["It","it","O"],["is","iz","-dır"],["three","thrii","üç"],["o’clock.","ə-KLOK","saat."]]},
+{"az":"Mənim telefonum var.","ru":"У меня есть телефон.","en":"I have a phone.","rule":"Rusca sahiblik «У меня есть» quruluşu ilə ifadə olunur.","ruWords":[["У","u","-da"],["меня","mi-NYA","məndə"],["есть","yest","var"],["телефон.","ti-li-FON","telefon."]],"enWords":[["I","ay","Mən"],["have","hæv","var"],["a","ə","bir"],["phone.","foun","telefon."]]},
+{"az":"Telefon haradadır?","ru":"Где телефон?","en":"Where is the phone?","rule":"«Где» və «Where» harada sualını verir.","ruWords":[["Где","gde","Harada"],["телефон?","ti-li-FON","telefon?"]],"enWords":[["Where","ver","Harada"],["is","iz","-dır"],["the","də","artikl"],["phone?","foun","telefon?"]]},
+{"az":"Mən başa düşdüm.","ru":"Я понял.","en":"I understand.","rule":"Rusca «понял» kişi danışan üçün işlənir; qadın danışan «поняла» deyir.","ruWords":[["Я","ya","Mən"],["понял.","PO-nyal","başa düşdüm."]],"enWords":[["I","ay","Mən"],["understand.","an-dər-STƏND","başa düşürəm."]]},
+{"az":"Bir daha, zəhmət olmasa.","ru":"Ещё раз, пожалуйста.","en":"One more time, please.","rule":"Bu cümlə təkrar etməyi nəzakətlə xahiş etmək üçündür.","ruWords":[["Ещё","i-ŞO","Bir daha"],["раз","raz","dəfə"],["пожалуйста.","pa-JA-lus-ta","zəhmət olmasa."]],"enWords":[["One","uan","Bir"],["more","mor","daha"],["time,","taym","dəfə"],["please.","pliiz","zəhmət olmasa."]]},
+{"az":"Yavaş danışın, zəhmət olmasa.","ru":"Говорите медленно, пожалуйста.","en":"Speak slowly, please.","rule":"Dil öyrənərkən danışandan yavaş danışmasını xahiş edə bilərsən.","ruWords":[["Говорите","ga-va-RI-ti","Danışın"],["медленно","MYED-lin-na","yavaş"],["пожалуйста.","pa-JA-lus-ta","zəhmət olmasa."]],"enWords":[["Speak","spiik","Danışın"],["slowly,","SLOU-li","yavaş"],["please.","pliiz","zəhmət olmasa."]]},
+{"az":"Mən işləyirəm.","ru":"Я работаю.","en":"I work.","rule":"«Работаю» və «work» işləmək mənasındadır.","ruWords":[["Я","ya","Mən"],["работаю.","ra-BO-ta-yu","işləyirəm."]],"enWords":[["I","ay","Mən"],["work.","vörk","işləyirəm."]]},
+{"az":"Bu çox gözəldir.","ru":"Это очень красиво.","en":"This is very beautiful.","rule":"«Очень» və «very» çox deməkdir.","ruWords":[["Это","E-ta","Bu"],["очень","O-çin","çox"],["красиво.","kra-SI-va","gözəldir."]],"enWords":[["This","zis","Bu"],["is","iz","-dır"],["very","VE-ri","çox"],["beautiful.","BYU-ti-fəl","gözəl."]]},
+{"az":"Mən yorulmuşam.","ru":"Я устал.","en":"I am tired.","rule":"Rusca «устал» kişi, «устала» qadın danışan üçün işlənir.","ruWords":[["Я","ya","Mən"],["устал.","us-TAL","yorulmuşam."]],"enWords":[["I","ay","Mən"],["am","əm","-am"],["tired.","TAY-ərd","yorğun."]]},
+{"az":"Sabah hava necə olacaq?","ru":"Какая завтра будет погода?","en":"What will the weather be like tomorrow?","rule":"Gələcək hava haqqında soruşmaq üçün bu cümlədən istifadə et.","ruWords":[["Какая","ka-KA-ya","Necə"],["завтра","ZAF-tra","sabah"],["будет","BU-dit","olacaq"],["погода?","pa-GO-da","hava?"]],"enWords":[["What","uot","Nə"],["will","uil","-acaq"],["the","də","artikl"],["weather","VE-dər","hava"],["be","bi","olmaq"],["like","layk","kimi"],["tomorrow?","tə-MO-rou","sabah?"]]}
+];
+let active=0;
+let speechRate=1;
+const $=id=>document.getElementById(id);
+function getVoice(prefix){
+ const all=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(prefix));
+ const female=all.find(v=>/female|woman|anna|alena|irina|milena|samantha|victoria|karen|zira|ava|aria/i.test(v.name));
+ return female||all[0]||null;
+}
+let highlightedSpeech=null;
+function clearSpeechHighlight(){
+ if(highlightedSpeech) highlightedSpeech.classList.remove("speaking-text");
+ highlightedSpeech=null;
+}
+function speak(text,lang,target){
+ if(!("speechSynthesis" in window)){ $("status").textContent="Bu brauzer səsli oxumanı dəstəkləmir.";return; }
+ speechSynthesis.cancel();
+ clearSpeechHighlight();
+ if(target){ target.classList.add("speaking-text"); highlightedSpeech=target; }
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=lang;u.rate=lang.startsWith("en") ? Math.max(0.1, speechRate*0.9) : speechRate;
+ const v=getVoice(lang.startsWith("ru")?"ru":"en");if(v)u.voice=v;
+ u.onstart=()=>{$("status").textContent=lang.startsWith("ru")?"Rusca səsləndirilir…":"İngiliscə səsləndirilir…";};
+ u.onend=()=>{$("status").textContent="Hazırdır. Davam edə bilərsən.";};
+ u.onerror=()=>{$("status").textContent="Səs açıla bilmədi. Telefonun nitq parametrlərini yoxla.";};
+ speechSynthesis.speak(u);
+}
+function speakLessonBoth(index){
+ const d=lessons[index];
+ if(!("speechSynthesis" in window)){ $("status").textContent="Bu brauzer səsli oxumanı dəstəkləmir.";return; }
+ speechSynthesis.cancel();
+ const ru=new SpeechSynthesisUtterance(d.ru);
+ ru.lang="ru-RU";ru.rate=speechRate;
+ const rv=getVoice("ru");if(rv)ru.voice=rv;
+ ru.onstart=()=>{$("status").textContent="🇷🇺 Rusca səsləndirilir…";};
+ ru.onend=()=>{
+  const en=new SpeechSynthesisUtterance(d.en);
+  en.lang="en-US";en.rate=Math.max(0.1,speechRate*0.9);
+  const ev=getVoice("en");if(ev)en.voice=ev;
+  en.onstart=()=>{$("status").textContent="🇬🇧 İndi ingiliscə səsləndirilir…";};
+  en.onend=()=>{$("status").textContent="Hazırdır. Hər iki cümləni dinlədin.";};
+  en.onerror=()=>{$("status").textContent="İngilis dili səsi açıla bilmədi.";};
+  speechSynthesis.speak(en);
+ };
+ ru.onerror=()=>{$("status").textContent="Rus dili səsi açıla bilmədi.";};
+ speechSynthesis.speak(ru);
+}
+function renderWords(target,items,lang){
+ const el=$(target);el.innerHTML="";
+ items.forEach(([word,pron,meaning])=>{
+  const box=document.createElement("div");box.className="word";
+  const w=document.createElement("strong");w.textContent=word;
+  const m=document.createElement("div");m.className="meaning";m.textContent=meaning;
+  const p=document.createElement("div");p.className="pron";p.textContent=pron;
+  const b=document.createElement("button");b.type="button";b.textContent="🔊 Səsi dinlə";
+  b.addEventListener("click",()=>speak(word.replace(/[!?.,]/g,""),lang,w));
+  box.append(w,m,p,b);el.appendChild(box);
+ });
+}
+function render(){
+ const d=lessons[active];
+ $("rule").textContent=d.rule;
+ [...document.querySelectorAll(".lesson")].forEach((b,i)=>b.classList.toggle("active",i===active));
+}
+
+const ruAlphabet=[
+["А","a"],["Б","be"],["В","ve"],["Г","ge"],["Д","de"],["Е","ye"],["Ё","yo"],["Ж","je"],["З","ze"],["И","i"],["Й","qısa i"],["К","ka"],["Л","el"],["М","em"],["Н","en"],["О","o"],["П","pe"],["Р","er"],["С","es"],["Т","te"],["У","u"],["Ф","ef"],["Х","xa"],["Ц","tse"],["Ч","çe"],["Ш","şa"],["Щ","şşa"],["Ъ","sərt işarə"],["Ы","ı"],["Ь","yumşaq işarə"],["Э","e"],["Ю","yu"],["Я","ya"]
+];
+const enAlphabet=[
+["A","ey"],["B","bi"],["C","si"],["D","di"],["E","i"],["F","ef"],["G","ci"],["H","eyç"],["I","ay"],["J","cey"],["K","key"],["L","el"],["M","em"],["N","en"],["O","ou"],["P","pi"],["Q","kyu"],["R","ar"],["S","es"],["T","ti"],["U","yu"],["V","vi"],["W","dabıl-yu"],["X","eks"],["Y","vay"],["Z","zed / zi"]
+];
+function renderAlphabet(id,items,lang){
+ const root=$(id);root.innerHTML="";
+ items.forEach(([letter,pron])=>{
+  const b=document.createElement("button");b.type="button";b.className="letter";
+  const strong=document.createElement("strong");strong.textContent=letter;
+  const small=document.createElement("small");small.textContent=pron;
+  b.append(strong,small);
+  b.addEventListener("click",()=>speak(letter,lang,strong));
+  root.appendChild(b);
+ });
+}
+renderAlphabet("ruAlphabet",ruAlphabet,"ru-RU");
+renderAlphabet("enAlphabet",enAlphabet,"en-US");
+function renderVocabulary(target, language){
+ const root=$(target);root.innerHTML="";
+ const seen=new Set();
+ lessons.forEach(lesson=>{
+  const words=language==="ru"?lesson.ruWords:lesson.enWords;
+  words.forEach(([word,pron,meaning])=>{
+   const clean=word.replace(/[!?.,]/g,"").toLowerCase();
+   if(seen.has(clean)) return;
+   seen.add(clean);
+   const item=document.createElement("div");item.className="vocab-item";
+   const title=document.createElement("strong");title.textContent=word;
+   const trans=document.createElement("div");trans.className="meaning";trans.textContent=meaning;
+   const phon=document.createElement("div");phon.className="pron";phon.textContent=pron;
+   const btn=document.createElement("button");btn.type="button";btn.textContent="🔊 Səsi dinlə";
+   btn.addEventListener("click",()=>speak(word.replace(/[!?.,]/g,""),language==="ru"?"ru-RU":"en-US",title));
+   item.append(title,trans,phon,btn);root.appendChild(item);
+  });
+ });
+}
+renderVocabulary("ruVocabList","ru");
+renderVocabulary("enVocabList","en");
+
+$("lessonsMenuToggle").addEventListener("click",()=>{
+ const panel=$("lessonsMenu");
+ const opening=panel.hidden;
+ panel.hidden=!opening;
+ $("lessonsMenuToggle").setAttribute("aria-expanded",String(opening));
+ $("lessonsMenuArrow").textContent=opening?"−":"＋";
+});
+$("extraMenuToggle").addEventListener("click",()=>{
+ const panel=$("extraMenu");
+ const opening=panel.hidden;
+ panel.hidden=!opening;
+ $("extraMenuToggle").setAttribute("aria-expanded",String(opening));
+ $("menuArrow").textContent=opening?"−":"＋";
+});
+document.querySelectorAll(".menu-tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+  document.querySelectorAll(".menu-tab").forEach(t=>t.classList.toggle("active",t===tab));
+  document.querySelectorAll(".menu-panel").forEach(panel=>panel.hidden=panel.id!==tab.dataset.panel);
+ });
+});
+
+
+lessons.forEach((d,i)=>{
+ const b=document.createElement("div");b.className="lesson";
+ b.innerHTML=`<strong>Dərs ${i+1}</strong><div class="lesson-az"><span class="lesson-flag" aria-label="Azərbaycan bayrağı">🇦🇿</span><span class="lesson-text">${d.az}</span></div>
+ <div class="lesson-ru"><span class="lesson-flag">🇷🇺</span><button type="button" class="play-one" aria-label="Rusca dinlə">🔊</button><span class="lesson-text">${d.ru}</span></div>
+ <div class="lesson-en"><span class="lesson-flag">🇬🇧</span><button type="button" class="play-one" aria-label="İngiliscə dinlə">🔊</button><span class="lesson-text">${d.en}</span></div>`;
+ const controls=b.querySelectorAll(".play-one");
+ b.addEventListener("click",()=>{active=i;render();});
+ controls[0].addEventListener("click",event=>{event.stopPropagation();active=i;render();speak(d.ru,"ru-RU",b.querySelector(".lesson-ru .lesson-text"));});
+ controls[1].addEventListener("click",event=>{event.stopPropagation();active=i;render();speak(d.en,"en-US",b.querySelector(".lesson-en .lesson-text"));});
+ $("lessons").appendChild(b);
+});
+document.querySelectorAll(".speed").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  speechRate=Number(btn.dataset.rate);
+  document.querySelectorAll(".speed").forEach(x=>x.classList.toggle("active",x===btn));
+  $("status").textContent="Danışıq sürəti: "+speechRate+"×. Növbəti səsləndirmə bu sürətlə olacaq.";
+ });
+});
+$("stop").onclick=()=>{speechSynthesis.cancel();$("status").textContent="Səsləndirmə dayandırıldı.";};
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  });
+}
+</script>
+
+</body>
+</html>
