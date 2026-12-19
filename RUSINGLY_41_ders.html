@@ -498,6 +498,109 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(()=>{});
   });
+/* RUSINGLY — Çin dili əlavəsi: bunu mövcud script-in içində, sonuncu render(); sətrindən ƏVVƏL yerləşdirin. */
+const chineseLessons = [
+["Salam!","你好！","Nǐ hǎo!","ni xao"],
+["Mənim adım Annadır.","我叫安娜。","Wǒ jiào Ānnà.","uo ciao anna"],
+["Sənin adın nədir?","你叫什么名字？","Nǐ jiào shénme míngzi?","ni ciao şınmə minzı"],
+["Necəsən?","你好吗？","Nǐ hǎo ma?","ni xao ma"],
+["Yaxşıyam, təşəkkür edirəm.","我很好，谢谢。","Wǒ hěn hǎo, xièxie.","uo xın xao, şyeşye"],
+["Sən haralısan?","你是哪国人？","Nǐ shì nǎ guó rén?","ni şı na quo jen"],
+["Mən azərbaycanlıyam.","我是阿塞拜疆人。","Wǒ shì Āsàibàijiāng rén.","uo şı asaybaycyan jen"],
+["Harada yaşayırsan?","你住在哪里？","Nǐ zhù zài nǎlǐ?","ni cu cay nali"],
+["Mən Bakıda yaşayıram.","我住在巴库。","Wǒ zhù zài Bākù.","uo cu cay bakhu"],
+["Çin dilində danışırsan?","你会说中文吗？","Nǐ huì shuō Zhōngwén ma?","ni xuey şuo congven ma"],
+["Mən bir az Çin dilində danışıram.","我会说一点中文。","Wǒ huì shuō yìdiǎn Zhōngwén.","uo xuey şuo yidyen congven"],
+["Başa düşmürəm.","我不明白。","Wǒ bù míngbai.","uo bu minbay"],
+["Zəhmət olmasa, yavaş danışın.","请说慢一点。","Qǐng shuō màn yìdiǎn.","çin şuo man yidyen"],
+["Bir daha təkrar edin.","请再说一遍。","Qǐng zài shuō yí biàn.","çin cay şuo yi byen"],
+["Bu nədir?","这是什么？","Zhè shì shénme?","cə şı şınmə"],
+["Bu kitabdır.","这是一本书。","Zhè shì yì běn shū.","cə şı yi bın şu"],
+["Su istəyirəm.","我想要水。","Wǒ xiǎng yào shuǐ.","uo syan yao şuey"],
+["Bu nə qədərdir?","这个多少钱？","Zhège duōshǎo qián?","cəgı duoşao çyen"],
+["Tualet haradadır?","洗手间在哪里？","Xǐshǒujiān zài nǎlǐ?","şi şoucyen cay nali"],
+["Görüşənədək!","再见！","Zàijiàn!","caycyen"]
+];
+
+function addChineseSection(){
+  const tabs=document.querySelector(".menu-tabs");
+  const menu=$("extraMenu");
+  if(!tabs || !menu) return;
+
+  const tab=document.createElement("button");
+  tab.type="button"; tab.className="menu-tab";
+  tab.dataset.panel="zhVocab"; tab.textContent="🇨🇳 Çin sözləri";
+  tabs.appendChild(tab);
+
+  const panel=document.createElement("section");
+  panel.className="menu-panel"; panel.id="zhVocab"; panel.hidden=true;
+  panel.innerHTML='<div class="label">🇨🇳 ÇİN DİLİ — SÖZ VƏ İFADƏLƏR</div><p class="note">Pinyin latın hərfləri ilə oxunuşu göstərir. Azərbaycan dilində yaxın tələffüz təxminidir.</p><div class="vocab-list" id="zhVocabList"></div>';
+  menu.appendChild(panel);
+
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".menu-tab").forEach(t=>t.classList.toggle("active",t===tab));
+    document.querySelectorAll(".menu-panel").forEach(p=>p.hidden=p.id!=="zhVocab");
+  });
+
+  const list=$("zhVocabList");
+  chineseLessons.forEach(([az,zh,pinyin,pron],i)=>{
+    const item=document.createElement("div"); item.className="vocab-item";
+    const title=document.createElement("strong"); title.textContent=(i+1)+". "+zh;
+    const meaning=document.createElement("div"); meaning.className="meaning"; meaning.textContent=az;
+    const py=document.createElement("div"); py.className="pron"; py.textContent="Pinyin: "+pinyin;
+    const azPron=document.createElement("div"); azPron.className="pron"; azPron.textContent="Yaxın oxunuş: "+pron;
+    const btn=document.createElement("button"); btn.type="button"; btn.textContent="🔊 Çin dilində dinlə";
+    btn.addEventListener("click",()=>{
+      if(!("speechSynthesis" in window)){ $("status").textContent="Brauzer səsli oxumanı dəstəkləmir."; return; }
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(zh); u.lang="zh-CN"; u.rate=speechRate;
+      const voice=getVoice("zh"); if(voice) u.voice=voice;
+      u.onstart=()=>{$("status").textContent="🇨🇳 Çin dilində səsləndirilir…";};
+      u.onend=()=>{$("status").textContent="Hazırdır.";};
+      u.onerror=()=>{$("status").textContent="Çin dili səsi telefonda quraşdırılmamış ola bilər.";};
+      speechSynthesis.speak(u);
+    });
+    item.append(title,meaning,py,azPron,btn); list.appendChild(item);
+  });
+}
+
+function addChineseLessons(){
+  chineseLessons.forEach(([az,zh,pinyin,pron],i)=>{
+    const b=document.createElement("div"); b.className="lesson";
+    const heading=document.createElement("strong"); heading.textContent="Dərs "+(lessons.length+i+1);
+    const azLine=document.createElement("div"); azLine.className="lesson-az";
+    azLine.innerHTML='<span class="lesson-flag">🇦🇿</span>';
+    const azText=document.createElement("span"); azText.className="lesson-text"; azText.textContent=az;
+    azLine.appendChild(azText);
+
+    const zhLine=document.createElement("div"); zhLine.className="lesson-en";
+    zhLine.style.color="#e5edff";
+    zhLine.innerHTML='<span class="lesson-flag">🇨🇳</span>';
+    const play=document.createElement("button"); play.type="button"; play.className="play-one";
+    play.textContent="🔊"; play.setAttribute("aria-label","Çincə dinlə");
+    const zhText=document.createElement("span"); zhText.className="lesson-text"; zhText.textContent=zh;
+    zhLine.append(play,zhText);
+
+    const py=document.createElement("small"); py.textContent="Pinyin: "+pinyin;
+    const pronLine=document.createElement("small"); pronLine.textContent="Yaxın oxunuş: "+pron;
+    b.append(heading,azLine,zhLine,py,pronLine);
+    play.addEventListener("click",event=>{
+      event.stopPropagation();
+      if(!("speechSynthesis" in window)){ $("status").textContent="Brauzer səsli oxumanı dəstəkləmir."; return; }
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(zh); u.lang="zh-CN"; u.rate=speechRate;
+      const voice=getVoice("zh"); if(voice) u.voice=voice;
+      u.onstart=()=>{$("status").textContent="🇨🇳 Çin dilində səsləndirilir…";};
+      u.onend=()=>{$("status").textContent="Hazırdır.";};
+      u.onerror=()=>{$("status").textContent="Çin dili səsi telefonda quraşdırılmamış ola bilər.";};
+      speechSynthesis.speak(u);
+    });
+    $("lessons").appendChild(b);
+  });
+}
+
+addChineseSection();
+addChineseLessons();
 }
 </script>
 
